@@ -3,6 +3,7 @@ import { ArrowUpRight, Check, X } from 'lucide-vue-next'
 import { useElementSize } from '@vueuse/core'
 
 const { t } = useI18n()
+const { $portfolioAnalytics } = useNuxtApp()
 const emit = defineEmits<{ viewCaseStudy: [] }>()
 
 type Point = { x: number; y: number }
@@ -67,6 +68,7 @@ function close() {
 }
 
 function start() {
+  $portfolioAnalytics?.track('game-play')
   stopFlight()
   round.value = 'flying'
   plane.value = launchPoint

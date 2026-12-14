@@ -1,5 +1,6 @@
 <script setup lang="ts">
 const { t } = useI18n()
+const { $portfolioAnalytics } = useNuxtApp()
 const emit = defineEmits<{ viewCaseStudy: [] }>()
 const packetGame = useTemplateRef('packetGame')
 </script>
@@ -40,7 +41,7 @@ const packetGame = useTemplateRef('packetGame')
           <p class="flex flex-wrap md:flex-col gap-x-8 gap-y-3 text-sm font-medium md:text-right">
             <a href="#experience" class="link whitespace-nowrap">{{ t('hero.ctaExperience') }}</a>
             <a href="#contact" class="link whitespace-nowrap">{{ t('hero.ctaContact') }}</a>
-            <a href="/dev_en_djjc.pdf" download class="link whitespace-nowrap">{{ t('hero.ctaResume') }}</a>
+            <a href="/dev_en_djjc.pdf" download class="link whitespace-nowrap" @click="$portfolioAnalytics?.track('cv-download')">{{ t('hero.ctaResume') }}</a>
           </p>
         </Reveal>
       </div>

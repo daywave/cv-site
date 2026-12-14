@@ -4,6 +4,7 @@ import { matchesRole, type ExperienceRole, type RoleMatch } from '~/utils/experi
 
 const props = defineProps<{ role: ExperienceRole }>()
 const { t, locale } = useI18n()
+const { $portfolioAnalytics } = useNuxtApp()
 
 type Bi = { en: string; es: string }
 type Project = {
@@ -207,7 +208,7 @@ const visibleProjects = computed(() => projects.filter((project) => matchesRole(
                   </span>
                 </p>
                 <p class="card-body mt-2">{{ locale === 'es' ? app.desc.es : app.desc.en }}</p>
-                <a v-if="app.challenge && role !== 'frontend'" :href="app.challenge" class="link text-sm mt-2 inline-block whitespace-nowrap">
+                <a v-if="app.challenge && role !== 'frontend'" :href="app.challenge" class="link text-sm mt-2 inline-block whitespace-nowrap" @click="$portfolioAnalytics?.track('engaged-visit')">
                   {{ locale === 'es' ? 'Lee el reto técnico detrás' : 'Read the engineering story' }} →
                 </a>
               </li>

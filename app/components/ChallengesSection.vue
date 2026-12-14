@@ -3,6 +3,11 @@ import { matchesRole, type ExperienceRole, type RoleMatch } from '~/utils/experi
 
 const props = defineProps<{ role: ExperienceRole }>()
 const { t } = useI18n()
+const { $portfolioAnalytics } = useNuxtApp()
+
+function trackDeepDive(event: Event) {
+  if ((event.currentTarget as HTMLDetailsElement).open) $portfolioAnalytics?.track('engaged-visit')
+}
 
 const challenges: { key: string; roles: RoleMatch[]; tech: string[]; paragraphs: number[]; deep?: number[] }[] = [
   { key: 'access', roles: ['backend', 'fullstack', 'forward-deployed'], tech: ['WebSockets', 'CentOS 8', 'Firmware', 'Real-time sync'], paragraphs: [1, 2, 3, 4] },
@@ -44,7 +49,7 @@ const visibleChallenges = computed(() => challenges.filter((challenge) => matche
             </p>
 
             <!-- native disclosure: keyboard + screen-reader support for free -->
-            <details v-if="c.deep" class="group mt-8 border-t border-line">
+            <details v-if="c.deep" class="group mt-8 border-t border-line" @toggle="trackDeepDive">
               <summary class="flex items-center justify-between gap-4 py-4 cursor-pointer text-sm font-medium text-ink focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent">
                 <span class="whitespace-nowrap">{{ t('challenges.deepDive') }}</span>
                 <span class="text-ink-3 text-lg leading-none transition-transform duration-200 ease-out group-open:rotate-45" aria-hidden="true">+</span>

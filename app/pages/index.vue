@@ -2,8 +2,10 @@
 import type { ExperienceRole } from '~/utils/experienceRoles'
 
 const selectedRole = ref<ExperienceRole>('all')
+const { $portfolioAnalytics } = useNuxtApp()
 
 async function viewAccessCaseStudy() {
+  $portfolioAnalytics?.track('engaged-visit')
   if (selectedRole.value === 'frontend') selectedRole.value = 'all'
   await nextTick()
 

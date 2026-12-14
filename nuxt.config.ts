@@ -13,6 +13,13 @@ export default defineNuxtConfig({
 
   css: ['~~/tokens.css', '~/assets/css/main.css'],
 
+  runtimeConfig: {
+    public: {
+      umamiWebsiteId: '383b05fe-123d-44f9-a602-a99a5d115270',
+      umamiScriptUrl: 'https://cloud.umami.is/script.js',
+    },
+  },
+
   tailwindcss: {
     cssPath: ['~/assets/css/main.css', { injectPosition: 'first' }],
   },
