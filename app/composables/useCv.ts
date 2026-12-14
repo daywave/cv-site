@@ -1,15 +1,26 @@
 import { computed } from 'vue'
+import type { RoleMatch } from '~/utils/experienceRoles'
 
 type Bi<T> = { en: T; es: T }
+type Experience = {
+  company: string
+  roles: RoleMatch[]
+  role: string
+  period: string
+  location: string
+  highlights: string[]
+  tech: string[]
+}
 
 export const useCv = () => {
   const { locale } = useI18n()
   const pick = <T>(obj: Bi<T>): T => (locale.value === 'es' ? obj.es : obj.en)
 
   // source of truth: public/dev_en_djjc.pdf (Oct 2026)
-  const experiences = computed(() => [
+  const experiences = computed<Experience[]>(() => [
     {
       company: 'OPPO',
+      roles: ['backend', 'fullstack', 'forward-deployed'],
       role: pick({ en: 'Full-Stack Developer', es: 'Desarrollador Full-Stack' }),
       period: pick({ en: 'Nov 2025 — Present', es: 'Nov 2025 — Presente' }),
       location: pick({ en: 'Mexico City', es: 'Ciudad de México' }),
@@ -31,6 +42,7 @@ export const useCv = () => {
     },
     {
       company: 'Posibilidades',
+      roles: ['backend', 'fullstack', 'frontend', 'forward-deployed'],
       role: pick({ en: 'Full-Stack Developer', es: 'Desarrollador Full-Stack' }),
       period: pick({ en: 'Mar 2025 — Nov 2025', es: 'Mar 2025 — Nov 2025' }),
       location: pick({ en: 'Remote', es: 'Remoto' }),
@@ -39,17 +51,20 @@ export const useCv = () => {
           'Led a team of 4 developers across the entire SDLC: planning, code reviews, and delivery.',
           'Built the real-time event infrastructure coordinating requests between ~300 mobile apps and local controllers. Developed WebSocket services in Python to orchestrate communication between the PHP central server and device firmware, ensuring low latency and high reliability.',
           'Modernized legacy integrations, improving system stability and reliability.',
+          'Helped build and release three production apps for iOS and Android with Flutter.',
         ],
         es: [
           'Lideré un equipo de 4 desarrolladores en todo el ciclo de desarrollo: planeación, code reviews y entrega.',
           'Construí la infraestructura de eventos en tiempo real que coordina peticiones entre ~300 apps móviles y controladores locales. Desarrollé servicios WebSocket en Python para orquestar la comunicación entre el servidor central en PHP y el firmware de los dispositivos, con baja latencia y alta confiabilidad.',
           'Modernicé integraciones legacy, mejorando la estabilidad y confiabilidad del sistema.',
+          'Colaboré en el desarrollo y la publicación de tres apps en producción para iOS y Android con Flutter.',
         ],
       }),
-      tech: ['Python', 'PHP', 'WebSockets', 'Firmware integration', 'Tech Lead'],
+      tech: ['Python', 'PHP', 'WebSockets', 'Firmware integration', 'Tech Lead', 'Flutter'],
     },
     {
       company: 'Freelance',
+      roles: ['frontend', 'forward-deployed'],
       role: pick({ en: 'Software Engineer', es: 'Ingeniero de Software' }),
       period: pick({ en: 'Jun 2023 — Mar 2025', es: 'Jun 2023 — Mar 2025' }),
       location: pick({ en: 'Remote', es: 'Remoto' }),

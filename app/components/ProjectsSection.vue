@@ -1,11 +1,15 @@
 <script setup lang="ts">
 import { Sparkles, Server, Home, Disc3, Smartphone, Car } from 'lucide-vue-next'
+import { matchesRole, type ExperienceRole, type RoleMatch } from '~/utils/experienceRoles'
+
+const props = defineProps<{ role: ExperienceRole }>()
 const { t, locale } = useI18n()
 
 type Bi = { en: string; es: string }
 type Project = {
   icon: typeof Sparkles
   title: string
+  roles: RoleMatch[]
   desc: Bi
   tech: string[]
   link: string
@@ -19,6 +23,7 @@ const projects: Project[] = [
   {
     icon: Disc3,
     title: 'cochi.exe — Music Recommendation Engine',
+    roles: ['backend'],
     desc: {
       en: 'A conversational music companion that recommends tracks with retrieval-augmented generation (RAG): a Pinecone vector index finds the music, Gemini explains it, and my Spotify listening history makes it personal.',
       es: 'Un compañero musical conversacional que recomienda canciones con generación aumentada por recuperación (RAG): un índice vectorial en Pinecone encuentra la música, Gemini la explica y mi historial de Spotify la personaliza.',
@@ -63,6 +68,7 @@ const projects: Project[] = [
   {
     icon: Smartphone,
     title: 'Published on Google Play & App Store — Posibilidades',
+    roles: ['fullstack', 'frontend'],
     desc: {
       en: 'Developer on the team behind three production apps. I took part in the whole cycle: planning, development, and publishing to Google Play and the App Store. Built with Clean Architecture and MVVM, and modernized the Google services integrations across projects.',
       es: 'Desarrollador en el equipo de tres apps en producción. Participé en todo el ciclo: planeación, desarrollo y publicación en Google Play y App Store. Construidas con Clean Architecture y MVVM, y modernicé las integraciones con servicios de Google entre proyectos.',
@@ -104,6 +110,7 @@ const projects: Project[] = [
   {
     icon: Car,
     title: 'Depfly',
+    roles: ['frontend', 'forward-deployed'],
     desc: {
       en: 'Peer-to-peer car rental marketplace in Mexico: rent directly from local owners, from a day to several weeks, with delivery anywhere in the city and insurance on every rental. I worked on the production apps as a freelance mobile developer: user flows, REST API integrations and mobile architecture.',
       es: 'Marketplace de renta de autos entre personas en México: renta directo a dueños locales, de un día a varias semanas, con entrega en cualquier punto de la ciudad y seguro en cada renta. Trabajé en las apps de producción como desarrollador móvil freelance: flujos de usuario, integraciones con APIs REST y arquitectura móvil.',
@@ -119,6 +126,7 @@ const projects: Project[] = [
   {
     icon: Sparkles,
     title: 'Prepa Abierta Aguascalientes',
+    roles: ['frontend', 'forward-deployed'],
     desc: {
       en: 'Official website and platform for Prepa Abierta de Aguascalientes (Instituto de Educación de Aguascalientes), designed and built as a freelance web developer with Vue.js under Scrum — focused on accessibility, performance and responsive design.',
       es: 'Sitio y plataforma oficial de Prepa Abierta de Aguascalientes (Instituto de Educación de Aguascalientes), diseñado y construido como desarrollador web freelance con Vue.js bajo Scrum — con foco en accesibilidad, rendimiento y diseño responsivo.',
@@ -130,6 +138,7 @@ const projects: Project[] = [
   {
     icon: Home,
     title: 'Domotics Automation Suite',
+    roles: ['fullstack', 'forward-deployed'],
     desc: {
       en: 'Smart home automation for TecnoDom — device orchestration and user flow optimization.',
       es: 'Automatización de hogar inteligente para TecnoDom — orquestación de dispositivos y flujos de usuario.',
@@ -141,6 +150,7 @@ const projects: Project[] = [
   {
     icon: Server,
     title: 'OPPO Reporting Platform',
+    roles: ['backend'],
     desc: {
       en: 'Large-scale reporting system in PHP (Laravel/Zend) with REST APIs.',
       es: 'Sistema de reportería a gran escala en PHP (Laravel/Zend) con APIs REST.',
@@ -150,6 +160,7 @@ const projects: Project[] = [
     github: '',
   },
 ]
+const visibleProjects = computed(() => projects.filter((project) => matchesRole(project.roles, props.role)))
 </script>
 
 <template>
@@ -160,7 +171,7 @@ const projects: Project[] = [
       </Reveal>
 
       <div class="space-y-20">
-        <Reveal v-for="(p, i) in projects" :key="i" :delay="60" as="article" class="grid md:grid-cols-12 gap-6 border-t border-line pt-8">
+        <Reveal v-for="p in visibleProjects" :key="p.title" :delay="60" as="article" class="grid md:grid-cols-12 gap-6 border-t border-line pt-8">
           <!-- title column -->
           <div class="md:col-span-5 min-w-0">
             <p v-if="p.featured" class="meta text-accent-ink mb-3">{{ locale === 'es' ? p.featured.label.es : p.featured.label.en }}</p>
@@ -196,7 +207,7 @@ const projects: Project[] = [
                   </span>
                 </p>
                 <p class="card-body mt-2">{{ locale === 'es' ? app.desc.es : app.desc.en }}</p>
-                <a v-if="app.challenge" :href="app.challenge" class="link text-sm mt-2 inline-block whitespace-nowrap">
+                <a v-if="app.challenge && role !== 'frontend'" :href="app.challenge" class="link text-sm mt-2 inline-block whitespace-nowrap">
                   {{ locale === 'es' ? 'Lee el reto técnico detrás' : 'Read the engineering story' }} →
                 </a>
               </li>

@@ -1,12 +1,31 @@
+<script setup lang="ts">
+import type { ExperienceRole } from '~/utils/experienceRoles'
+
+const selectedRole = ref<ExperienceRole>('all')
+
+async function viewAccessCaseStudy() {
+  if (selectedRole.value === 'frontend') selectedRole.value = 'all'
+  await nextTick()
+
+  const story = document.getElementById('case-access')
+  if (window.location.hash === '#case-access') {
+    story?.scrollIntoView()
+  } else {
+    window.location.hash = 'case-access'
+  }
+  story?.focus({ preventScroll: true })
+}
+</script>
+
 <template>
   <div>
-    <HeroSection />
+    <HeroSection @view-case-study="viewAccessCaseStudy" />
+    <ExperienceSection v-model:role="selectedRole" />
     <AboutSection />
     <StatsSection />
-    <ExperienceSection />
-    <ChallengesSection />
+    <ChallengesSection :role="selectedRole" />
     <SkillsSection />
-    <ProjectsSection />
+    <ProjectsSection :role="selectedRole" />
     <ContactSection />
   </div>
 </template>

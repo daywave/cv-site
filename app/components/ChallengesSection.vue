@@ -1,20 +1,25 @@
 <script setup lang="ts">
+import { matchesRole, type ExperienceRole, type RoleMatch } from '~/utils/experienceRoles'
+
+const props = defineProps<{ role: ExperienceRole }>()
 const { t } = useI18n()
 
-const challenges = [
-  { key: 'access', tech: ['WebSockets', 'CentOS 8', 'Firmware', 'Real-time sync'], paragraphs: [1, 2, 3, 4] },
-  { key: 'payroll', tech: ['Attendance systems', 'Business rules', 'HR collaboration'], paragraphs: [1, 2, 3, 4] },
+const challenges: { key: string; roles: RoleMatch[]; tech: string[]; paragraphs: number[]; deep?: number[] }[] = [
+  { key: 'access', roles: ['backend', 'fullstack', 'forward-deployed'], tech: ['WebSockets', 'CentOS 8', 'Firmware', 'Real-time sync'], paragraphs: [1, 2, 3, 4] },
+  { key: 'payroll', roles: ['backend', 'forward-deployed'], tech: ['Attendance systems', 'Business rules', 'HR collaboration'], paragraphs: [1, 2, 3, 4] },
   {
     key: 'commissions',
+    roles: ['backend', 'fullstack', 'forward-deployed'],
     tech: ['PHP / Zend Framework', 'MySQL', 'Rule engine', 'Data snapshots', 'Background jobs', 'Excel reporting'],
     paragraphs: [1, 2, 3, 4],
     deep: [1, 2, 3, 4, 5, 6, 7, 8],
   },
 ]
+const visibleChallenges = computed(() => challenges.filter((challenge) => matchesRole(challenge.roles, props.role)))
 </script>
 
 <template>
-  <section id="challenges" class="section bg-sunk">
+  <section v-if="visibleChallenges.length" id="challenges" class="section bg-sunk">
     <div class="container-xl">
       <Reveal class="section-head">
         <h2 class="section-title">{{ t('challenges.title') }}</h2>
@@ -23,9 +28,13 @@ const challenges = [
 
       <!-- ordinal content, so numbered (Long Document syntax, not decoration) -->
       <ol class="space-y-20">
-        <Reveal v-for="(c, i) in challenges" :key="c.key" :delay="i * 80" as="li" class="grid md:grid-cols-12 gap-6 border-t border-line pt-8">
+        <Reveal v-for="(c, i) in visibleChallenges" :key="c.key" :delay="i * 80" as="li" class="grid md:grid-cols-12 gap-6 border-t border-line pt-8">
           <p class="md:col-span-1 font-display text-2xl text-ink-3 tabular">{{ String(i + 1).padStart(2, '0') }}</p>
-          <h3 class="md:col-span-4 font-display text-3xl leading-tight overflow-wrap-anywhere min-w-0">{{ t(`challenges.${c.key}.title`) }}</h3>
+          <h3
+            :id="c.key === 'access' ? 'case-access' : undefined"
+            :tabindex="c.key === 'access' ? -1 : undefined"
+            class="md:col-span-4 font-display text-3xl leading-tight overflow-wrap-anywhere min-w-0"
+          >{{ t(`challenges.${c.key}.title`) }}</h3>
           <div class="md:col-span-6 md:col-start-7">
             <div class="space-y-4 card-body prose-measure">
               <p v-for="n in c.paragraphs" :key="n">{{ t(`challenges.${c.key}.p${n}`) }}</p>
